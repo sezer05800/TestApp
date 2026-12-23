@@ -5,7 +5,7 @@
    "headers": [
     {
      "key": "Content-Security-Policy",
-     "value": "default-src 'none'; img-src 'self'; connect-src 'self'; script-src 'sha256-HWee738UAT3F18KIHHwfwjSW5GUjJsFNq0YHsWK42yY='; style-src 'sha256-qi+u47Uf55ayGCTJKAMJTrrlItnhEXtYPYVuSJXIgUw='; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+     "value": "default-src 'none'; img-src 'self'; connect-src 'self'; script-src 'sha256-pYWPnHzV3MV6d7azV8M79Xtaje6+wD2Q4hPkG6zivSs='; style-src 'sha256-qi+u47Uf55ayGCTJKAMJTrrlItnhEXtYPYVuSJXIgUw='; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     },
     {
      "key": "X-Content-Type-Options",

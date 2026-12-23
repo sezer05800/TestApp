@@ -11,7 +11,7 @@ small,.meta{color:var(--dim);font-size:15px}ol{margin:0;padding-left:1.3em;displ
 .note{border-top:1px solid var(--line);padding-top:26px}.note p+p{margin-top:12px}ul{margin:0;padding-left:1.2em}code{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--dim)}details{color:var(--dim)}summary{cursor:pointer}
 </style></head><body><main>
 <header><img class="logo" src="icon.png" alt=""><h1>TestApp</h1><p class="lead">Arkadaşlarınla konuş, oyununu yayınla, aynı odada sohbet et.</p>
-<div class="get"><a class="btn" id="dl" aria-disabled="true">Windows için indir</a><span class="meta" id="meta" role="status">Sürüm bilgisi alınıyor…</span></div></header>
+<div class="get"><a class="btn" id="dl" aria-disabled="true">Windows için indir</a><span class="meta" id="meta" role="status">Sürüm bilgisi alınıyor…</span></div><p class="meta" id="ver" hidden style="margin-top:14px"></p></header>
 <section><h2>Kurulum</h2><ol><li>İndirdiğin dosyayı aç. Yönetici izni gerekmez.</li><li>Adını yaz, arkadaşının gönderdiği davet kodunu yapıştır.</li><li>Bir odaya gir ve <b>Sesli katıl</b>'a bas.</li></ol></section>
 <section class="note"><h2>Windows uyarı verirse</h2><p>Uygulama henüz bir imza sertifikası taşımıyor, bu yüzden Windows yayımcısını tanımaz. “Windows protected your PC” penceresinde <b>More info</b>, sonra <b>Run anyway</b> seçilir. Dosyayı yalnızca bu sayfadan indir.</p><p>Smart App Control açıksa Windows kurulumu tamamen engeller ve tek uygulamaya izin verme seçeneği sunmaz.</p></section>
 <section id="new" hidden><h2>Bu sürümde</h2><ul id="notes"></ul></section>
@@ -25,6 +25,7 @@ small,.meta{color:var(--dim);font-size:15px}ol{margin:0;padding-left:1.3em;displ
     if (!i || !/^https:\/\//.test(i.url)) throw 0;
     $('dl').href = i.url; $('dl').removeAttribute('aria-disabled');
     $('meta').textContent = `Sürüm ${p.version}, ${Math.round(i.size / 1e6)} MB, Windows 10 ve 11 (64 bit)`; $('sha').textContent = i.sha256;
+    if (i.version !== p.version) { $('ver').textContent = `İnen dosyanın adında ${i.version} yazar, bu doğru dosyadır. Uygulama ilk açılışta ${p.version} sürümünü kendisi indirir; yeniden başlatınca ona geçer.`; $('ver').hidden = false; }
     for (const n of p.notes || []) { const li = document.createElement('li'); li.textContent = n; $('notes').append(li); } $('new').hidden = !p.notes?.length;
   } catch { $('meta').textContent = 'İndirme şu an hazır değil. Biraz sonra yeniden dene.'; }
 })();
