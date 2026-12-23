@@ -5,7 +5,7 @@
 :root{--bg:#1b1a20;--side:#232129;--line:#3a3644;--text:#efecf4;--dim:#b0a9be;--amber:#f2b04b;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 main{max-width:680px;margin:0 auto;padding:clamp(40px,9vw,96px) 24px 64px;display:grid;gap:52px}
-.logo{width:72px;height:72px;display:block;margin-bottom:22px}h1{font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}h2{font-size:21px;margin:0 0 12px}p{margin:0;max-width:60ch}.lead{color:var(--dim);font-size:19px}
+.logo{width:72px;height:72px;display:block;margin-bottom:22px}h1{font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:26px 0 8px}ol+p,h3~.meta{margin-top:14px}p{margin:0;max-width:60ch}.lead{color:var(--dim);font-size:19px}
 .get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px}.btn{background:var(--amber);color:#2a1c04;font-weight:650;text-decoration:none;padding:13px 24px;border-radius:10px;font-size:18px}.btn:hover{background:#ffc266}.btn[aria-disabled=true]{background:var(--line);color:var(--dim);pointer-events:none}a{color:var(--amber)}:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 small,.meta{color:var(--dim);font-size:15px}ol{margin:0;padding-left:1.3em;display:grid;gap:10px}li::marker{color:var(--amber);font-weight:650}
 .note{border-top:1px solid var(--line);padding-top:26px}.note p+p{margin-top:12px}code{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--dim)}details{color:var(--dim)}summary{cursor:pointer}
@@ -13,7 +13,12 @@ small,.meta{color:var(--dim);font-size:15px}ol{margin:0;padding-left:1.3em;displ
 <header><img class="logo" src="icon.png" alt=""><h1>TestApp</h1><p class="lead">Arkadaşlarınla konuş, oyununu yayınla, aynı odada sohbet et.</p>
 <div class="get"><a class="btn" id="dl" aria-disabled="true">Windows için indir</a><span class="meta" id="meta" role="status">Hazırlanıyor…</span></div></header>
 <section><h2>Kurulum</h2><ol><li>İndirdiğin dosyayı aç. Yönetici izni gerekmez.</li><li>Adını yaz, arkadaşının gönderdiği davet kodunu yapıştır.</li><li>Bir odaya gir ve <b>Sesli katıl</b>'a bas.</li></ol></section>
-<section class="note"><h2>Windows uyarı verirse</h2><p>Uygulama henüz bir imza sertifikası taşımıyor, bu yüzden Windows yayımcısını tanımaz. “Windows protected your PC” penceresinde <b>More info</b>, sonra <b>Run anyway</b> seçilir. Dosyayı yalnızca bu sayfadan indir.</p><p>Smart App Control açıksa Windows kurulumu tamamen engeller ve tek uygulamaya izin verme seçeneği sunmaz.</p></section>
+<section class="note"><h2>İndirirken ya da açarken uyarı çıkarsa</h2><p>Uygulama henüz imzalı değil ve az kişi tarafından indirildi. Edge ve Windows bu yüzden onay ister. Aşağıdaki adımları yalnızca bu sayfadan indirdiğin dosya için uygula.</p>
+<h3>Edge dosyayı bekletirse</h3><ol><li>Edge'in sağ üstünden <b>Downloads</b> (İndirilenler) listesini aç.</li><li>TestApp.exe satırının üstüne gel, <b>…</b> düğmesine bas ve <b>Keep</b> (Sakla) seç.</li><li>Açılan pencerede <b>Show more</b> (Daha fazla göster), sonra <b>Keep anyway</b> (Yine de sakla) seç.</li><li><b>Open file</b> (Dosyayı aç) ile kurulumu başlat.</li></ol>
+<p>Onay verene kadar dosya klasörde “Unconfirmed … .crdownload” adıyla durur ve oradan açılmaz.</p>
+<h3>Mavi “Windows protected your PC” penceresi çıkarsa</h3><p><b>More info</b> (Ek bilgi), sonra <b>Run anyway</b> (Yine de çalıştır) seç.</p>
+<h3>Smart App Control engellerse</h3><p>Windows bu durumda tek uygulamaya izin verme seçeneği sunmaz ve kurulum açılmaz. Türkçe Windows'ta adı Akıllı Uygulama Denetimi.</p>
+<p class="meta">Türkçe düğme adları sürüme göre biraz farklı olabilir. Uyarı dosyada virüs bulunduğunu söylüyorsa dosyayı açma, linki gönderen arkadaşına haber ver.</p></section>
 <section class="note"><p class="meta">Uygulama kendini güncel tutar, yeniden indirmen gerekmez.</p><details><summary>Dosya özeti (SHA-256)</summary><code id="sha"></code></details></section>
 </main><script>
 (async () => {
