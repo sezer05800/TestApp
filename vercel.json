@@ -1,0 +1,34 @@
+{
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "Content-Security-Policy",
+     "value": "default-src 'none'; img-src 'self'; connect-src 'self'; script-src 'sha256-HWee738UAT3F18KIHHwfwjSW5GUjJsFNq0YHsWK42yY='; style-src 'sha256-qi+u47Uf55ayGCTJKAMJTrrlItnhEXtYPYVuSJXIgUw='; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    },
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    },
+    {
+     "key": "Strict-Transport-Security",
+     "value": "max-age=31536000"
+    }
+   ]
+  },
+  {
+   "source": "/latest.json",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache"
+    }
+   ]
+  }
+ ]
+}
