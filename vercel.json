@@ -22,6 +22,15 @@
    ]
   },
   {
+   "source": "/merkez.json",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache"
+    }
+   ]
+  },
+  {
    "source": "/latest.json",
    "headers": [
     {
