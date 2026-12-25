@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TestApp'ı indir</title>
-<meta name="description" content="Arkadaşlarınla sesli odalar, oyun yayını ve sohbet. Windows için ücretsiz."><meta name="robots" content="noindex"><link rel="icon" href="icon.png"><meta name="theme-color" content="#1b1a20">
+<meta name="description" content="Arkadaşlarınla sesli odalar, oyun yayını ve sohbet. Windows için ücretsiz."><meta name="robots" content="noindex"><link rel="icon" href="icon.png"><meta name="theme-color" content="#0b0b0f">
 <style>
-:root{--bg:#1b1a20;--side:#232129;--line:#3a3644;--text:#efecf4;--dim:#b0a9be;--amber:#f2b04b;color-scheme:dark}
+:root{--bg:#0b0b0f;--side:#16161d;--lift:#1f1f28;--line:#2a2a35;--text:#f5f5f7;--dim:#a1a1aa;--acc:#e50914;--on:#f5f5f7;--ink:#ff5c64;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f6ebdd;--side:#fffaf3;--lift:#edddc8;--line:#dfcdb4;--text:#12292c;--dim:#48595b;--acc:#26828a;--on:#fff;--ink:#0e6670;color-scheme:light}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 main{max-width:680px;margin:0 auto;padding:clamp(40px,9vw,96px) 24px 64px;display:grid;gap:52px}
 .logo{width:72px;height:72px;display:block;margin-bottom:22px}h1{font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:26px 0 8px}ol+p,h3~.meta{margin-top:14px}p{margin:0;max-width:60ch}.lead{color:var(--dim);font-size:19px}
-.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px}.btn{background:var(--amber);color:#2a1c04;font-weight:650;text-decoration:none;padding:13px 24px;border-radius:10px;font-size:18px}.btn:hover{background:#ffc266}.btn[aria-disabled=true]{background:var(--line);color:var(--dim);pointer-events:none}a{color:var(--amber)}:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-small,.meta{color:var(--dim);font-size:15px}ol{margin:0;padding-left:1.3em;display:grid;gap:10px}li::marker{color:var(--amber);font-weight:650}
-.note{border-top:1px solid var(--line);padding-top:26px}.note p+p{margin-top:12px}code{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--dim)}details{color:var(--dim)}summary{cursor:pointer}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px}.btn{background:var(--acc);color:var(--on);font-weight:650;text-decoration:none;padding:13px 24px;border-radius:12px;font-size:18px}.btn:hover{filter:brightness(1.1)}.btn[aria-disabled=true]{background:var(--line);color:var(--dim);pointer-events:none}a{color:var(--ink)}:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+small,.meta{color:var(--dim);font-size:15px}ol{margin:0;padding-left:1.3em;display:grid;gap:10px}li::marker{color:var(--ink);font-weight:650}
+.note{background:var(--side);border:1px solid var(--line);border-radius:20px;padding:24px}.note p+p{margin-top:12px}code{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--dim)}details{color:var(--dim)}summary{cursor:pointer}
 </style></head><body><main>
 <header><img class="logo" src="icon.png" alt=""><h1>TestApp</h1><p class="lead">Arkadaşlarınla konuş, oyununu yayınla, aynı odada sohbet et.</p>
 <div class="get"><a class="btn" id="dl" aria-disabled="true">Windows için indir</a><span class="meta" id="meta" role="status">Hazırlanıyor…</span></div></header>
-<section><h2>Kurulum</h2><ol><li>İndirdiğin dosyayı aç. Yönetici izni gerekmez.</li><li>Arkadaşının gönderdiği davet kodunu yapıştır, açılan sayfada CouchedUp hesabınla gir. Hesabın yoksa sana verilen CU- ile başlayan kodla orada oluşturursun.</li><li>Bir odaya gir ve <b>Sesli katıl</b>'a bas.</li></ol></section>
+<section><h2>Kurulum</h2><ol><li>İndirdiğin dosyayı aç. Yönetici izni gerekmez.</li><li>Arkadaşının gönderdiği davet kodunu yapıştır, açılan sayfada CouchedUp hesabınla gir. Hesabın yoksa sana verilen CU- ile başlayan kodla orada oluşturursun.</li><li>Konuşmak için soldaki odaya çift tıkla.</li></ol></section>
 <section class="note"><h2>İndirirken ya da açarken uyarı çıkarsa</h2><p>Uygulama henüz imzalı değil ve az kişi tarafından indirildi. Edge ve Windows bu yüzden onay ister. Aşağıdaki adımları yalnızca bu sayfadan indirdiğin dosya için uygula.</p>
 <h3>Edge dosyayı bekletirse</h3><ol><li>Edge'in sağ üstünden <b>Downloads</b> (İndirilenler) listesini aç.</li><li>TestApp.exe satırının üstüne gel, <b>…</b> düğmesine bas ve <b>Keep</b> (Sakla) seç.</li><li>Açılan pencerede <b>Show more</b> (Daha fazla göster), sonra <b>Keep anyway</b> (Yine de sakla) seç.</li><li><b>Open file</b> (Dosyayı aç) ile kurulumu başlat.</li></ol>
 <p>Onay verene kadar dosya klasörde “Unconfirmed … .crdownload” adıyla durur ve oradan açılmaz.</p>
