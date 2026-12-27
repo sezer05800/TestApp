@@ -38,6 +38,27 @@
      "value": "no-cache"
     }
    ]
+  },
+  {
+   "source": "/iphone/uygulama",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/expo+json"
+    },
+    {
+     "key": "expo-protocol-version",
+     "value": "1"
+    },
+    {
+     "key": "expo-sfv-version",
+     "value": "0"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "private, max-age=0"
+    }
+   ]
   }
  ]
 }
