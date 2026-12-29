@@ -1,4 +1,4 @@
-// loungedup.com/giris. ?authorization_id=... uygulamadan gelen istek; #hesap hesap sayfası; ikisi de yoksa girişten sonra web sürümü açılır.
+// loungedup.com/giris. ?authorization_id=... uygulamadan gelen istek (config.js adresten kaldırır); #hesap hesap sayfası; ikisi de yoksa girişten sonra web sürümü açılır.
 (function () {
   var RULES = '2026-12-29', MIN = 8, WAIT = 60;
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, USERNAME = /^[a-z0-9_.]{3,24}$/, CODE = /^\d{6,10}$/;
@@ -113,7 +113,7 @@
   async function start() {
     show('loading');
     try {
-      requestId = new URLSearchParams(location.search).get('authorization_id'); await goOn();
+      requestId = (history.state && history.state.istek) || null; await goOn();
     } catch (e) { show('offline'); }
   }
   main.addEventListener('submit', function (e) { e.preventDefault(); run(e.target.querySelector('[type=submit]'), forms[e.target.dataset.form]); });
