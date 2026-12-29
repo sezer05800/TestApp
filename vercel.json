@@ -1,7 +1,28 @@
 {
  "headers": [
   {
-   "source": "/(.*)",
+   "source": "/davet(/.*)?",
+   "headers": [
+    {
+     "key": "Content-Security-Policy",
+     "value": "default-src 'none'; img-src 'self'; font-src 'self'; connect-src https://web.testapp.couchedup.app; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    },
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    },
+    {
+     "key": "Strict-Transport-Security",
+     "value": "max-age=31536000"
+    }
+   ]
+  },
+  {
+   "source": "/((?!(?:davet)(?:/|$)).*)",
    "headers": [
     {
      "key": "Content-Security-Policy",
