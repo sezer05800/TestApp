@@ -2,7 +2,7 @@
 <html lang="tr" class="web"><head><meta charset="utf-8"><base href="/uygulama/"><title>LoungedUp</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#080807"><meta name="robots" content="noindex">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest">
-<link rel="stylesheet" href="style.css?v=9e4dac5c532a"><link rel="stylesheet" href="web.css?v=9e4dac5c532a"></head>
+<link rel="stylesheet" href="style.css?v=4fcaeb963117"><link rel="stylesheet" href="web.css?v=4fcaeb963117"></head>
 <body>
 <div id="top"><nav id="rail" aria-label="Sunucular" hidden></nav>
   <div id="corner"><button id="b-replay" class="icon" hidden></button><button id="b-go" title="Oda, kişi, sunucu ya da mesaj ara (Ctrl+K)"></button><button id="b-me"><span id="me-face"></span><span class="nt"><span id="me-name" class="n"></span><span id="me-text" class="tx"></span></span></button><button id="b-set" class="tog" title="Ayarlar" aria-label="Ayarlar"></button></div></div>
@@ -12,7 +12,7 @@
     <h1 id="w-hi">LoungedUp</h1>
     <p class="lead" id="w-lead">Arkadaşlarınla konuş, oyun yayını yap, birlikte izle.</p>
     <div class="paths" id="w-start">
-      <form id="w-login"><h2>Giriş yap</h2><p id="l-hint">Tarayıcında giriş sayfası açılır. Şifreni yalnızca oraya yazarsın.</p>
+      <form id="w-login"><h2>Giriş yap</h2><p id="l-hint">E-postan ve şifrenle gir.</p>
         <div id="l-own"><label class="field">Kullanıcı adı<input id="l-user" maxlength="254" autocomplete="off" spellcheck="false"></label>
           <label class="field">Şifre<input id="l-pass" type="password" maxlength="128"></label></div>
         <label class="field" id="l-more">Davet ya da merkez kodu<input id="l-code" autocomplete="off" spellcheck="false" placeholder="7KQDM-2XP9R-TAHV4-CT8WN"></label>
@@ -41,6 +41,7 @@
       <div class="row"><input id="w-name" maxlength="24" placeholder="Görünecek adın" aria-label="Görünecek adın" autocomplete="off"><button>Merkezi aç</button></div></form></details>
   </div>
 </main>
+<div id="inlogin" hidden><div class="bar"><button type="button" id="b-inback">← Geri dön</button><button type="button" id="b-inout">Tarayıcımda aç</button></div><p role="status">Giriş sayfası açılıyor…</p></div>
 <main id="stopped" hidden><div class="stopped"><h1>Sunucu kapalı</h1>
   <p class="lead">Arkadaşların şu an bağlanamaz. Odaların, mesajların ve davet kodun duruyor.</p>
   <button id="b-start" class="primary">Sunucuyu başlat</button><p id="st-error" class="error" role="alert"></p></div></main>
@@ -74,5 +75,5 @@
   </footer>
 </div>
 <dialog id="dlg"></dialog><dialog id="must" closedby="none"></dialog><div id="gate" hidden><p>Güncelleme denetleniyor…</p></div><div id="menu" hidden></div><div id="shade"></div><div id="ring" popover="manual" role="alertdialog" aria-label="Gelen arama"></div><div id="summon" popover="manual" role="alertdialog" aria-label="Sesli odaya çağrı"></div><div id="toast" popover="manual" role="status"></div><div id="tip" popover="manual" aria-hidden="true"></div><div id="audio" hidden></div>
-<script src="livekit.js?v=9e4dac5c532a"></script><script src="web.js?v=9e4dac5c532a"></script><script src="app.js?v=9e4dac5c532a"></script>
+<script src="livekit.js?v=4fcaeb963117"></script><script src="web.js?v=4fcaeb963117"></script><script src="app.js?v=4fcaeb963117"></script>
 </body></html>
