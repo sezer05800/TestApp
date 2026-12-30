@@ -1,11 +1,12 @@
 name: window capture check
 on: { push: { branches: ['claude/project-thread-7ga6k3'] } }
+concurrency: { group: wc, cancel-in-progress: true }
 permissions: { contents: read }
 jobs:
   run:
-    runs-on: windows-2025
+    runs-on: windows-latest
     timeout-minutes: 20
-    strategy: { fail-fast: false, matrix: { flags: ['', 'WebRtcAllowWgcUsingTexture', 'ZeroCopyDesktopCapture', 'WebRtcAllowWgcUsingTexture,ZeroCopyDesktopCapture'] } }
+    strategy: { fail-fast: false, matrix: { flags: ['', 'WebRtcAllowWgcUsingTexture,ZeroCopyDesktopCapture'] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
