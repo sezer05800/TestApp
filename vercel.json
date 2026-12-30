@@ -8,7 +8,7 @@
  ],
  "headers": [
   {
-   "source": "/giris(/.*)?",
+   "source": "/(giris|kayit)(/.*)?",
    "headers": [
     {
      "key": "Content-Security-Policy",
@@ -95,7 +95,7 @@
    ]
   },
   {
-   "source": "/((?!(?:giris|davet|uygulama)(?:/|$)).*)",
+   "source": "/((?!(?:giris|kayit|davet|uygulama)(?:/|$)).*)",
    "headers": [
     {
      "key": "Content-Security-Policy",
