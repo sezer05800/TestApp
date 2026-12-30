@@ -4,11 +4,6 @@
    "source": "/indir/LoungedUp.exe",
    "destination": "https://github.com/sezer05800/testapp/releases/latest/download/LoungedUp.exe",
    "permanent": false
-  },
-  {
-   "source": "/android/LoungedUp.apk",
-   "destination": "https://github.com/sezer05800/testapp/releases/download/android-0.2.0/LoungedUp.apk",
-   "permanent": false
   }
  ],
  "headers": [
@@ -146,6 +141,23 @@
   {
    "source": "/android/surum.json",
    "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache"
+    }
+   ]
+  },
+  {
+   "source": "/android/LoungedUp.apk",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/vnd.android.package-archive"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"LoungedUp.apk\""
+    },
     {
      "key": "Cache-Control",
      "value": "no-cache"
