@@ -1,1 +1,1 @@
-/[?&]state=/.test(location.search)&&(window.donus=location.search,history.replaceState(null,"",location.pathname==="/giris"?"/":location.pathname));
+/[?&]state=/.test(location.search)?(window.donus=location.search,history.replaceState(null,"",location.pathname==="/giris"?"/":location.pathname)):/^#davet=/.test(location.hash)&&(window.davet=location.hash,history.replaceState(null,"",location.pathname));try{JSON.parse(localStorage.getItem("testapp"))?.servers?.length||document.documentElement.classList.add("kapi")}catch{document.documentElement.classList.add("kapi")}
