@@ -1,9 +1,9 @@
-// Vercel'deki testapp projesinde en yeni 10 yayın kopyasını tutar, gerisini siler.
+// Vercel'deki testapp projesinde en yeni 20 yayın kopyasını tutar, gerisini siler.
 // Silinmeyenler: şu an yayında olan kopya, kendi alan adı bağlı kopyalar, süren yayınlar, son 24 saatin önizlemeleri.
 const API = process.env.VERCEL_API || 'https://api.vercel.com';
 const TOKEN = process.env.VERCEL_TOKEN;
 const PROJECT = 'testapp';
-const KEEP = 10;
+const KEEP = 20;
 const DOMAINS = ['loungedup.com', 'testapp.couchedup.com'];
 const DRY = process.env.DRY_RUN === 'true';
 const DAY = 24 * 60 * 60 * 1000;
