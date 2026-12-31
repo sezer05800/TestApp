@@ -32,5 +32,5 @@ jobs:
         run: sleep 240
       - run: node .github/scripts/eski-kopyalar.mjs
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.NEW_TOKEN || secrets.VERCEL_TOKEN }}
           DRY_RUN: ${{ inputs.deneme || false }}
