@@ -1,0 +1,19 @@
+name: uygulama denemesi
+on: { push: { branches: ['claude/project-thread-g5y0iu'], paths: ['tam/**', '.github/workflows/tam.yml'] } }
+permissions: { contents: read }
+jobs:
+  dene:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { os: [windows-2025, windows-2022] } }
+    defaults: { run: { shell: pwsh, working-directory: tam } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          curl.exe -sSL -o k.exe https://github.com/sezer05800/testapp/releases/latest/download/LoungedUp.exe
+          curl.exe -sSL -o app.asar https://raw.githubusercontent.com/sezer05800/testapp/main/app-0.37.2.asar
+          npm i --no-save playwright-core 2>&1 | Select-Object -Last 1
+          7z x k.exe -ouyg | Out-Null; Copy-Item app.asar uyg\resources\app.asar -Force; Get-ChildItem uyg\resources -Recurse -File | ForEach-Object { "$($_.FullName.Substring($pwd.Path.Length)) $($_.Length)" }
+          Start-Process notepad; Start-Sleep 2; node dene.js
