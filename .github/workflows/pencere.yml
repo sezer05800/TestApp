@@ -1,5 +1,5 @@
 name: pencere yakalama denemesi
-on: { push: { branches: ['claude/project-thread-g5y0iu'], paths: ['pencere/**'] } }
+on: { push: { branches: ['claude/project-thread-rmpt4o'], paths: ['pencere/**'] } }
 permissions: { contents: read }
 jobs:
   run:

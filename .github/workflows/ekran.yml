@@ -1,5 +1,5 @@
 name: ekran yakalama denemesi
-on: { push: { branches: ['claude/project-thread-g5y0iu'], paths: ['ekran/**', '.github/workflows/ekran.yml'] } }
+on: { push: { branches: ['claude/project-thread-rmpt4o'], paths: ['ekran/**', '.github/workflows/ekran.yml'] } }
 permissions: { contents: read }
 jobs:
   run:

@@ -1,5 +1,5 @@
 name: store paketi denemesi
-on: { push: { branches: ['claude/project-thread-g5y0iu'], paths: ['store/**'] } }
+on: { push: { branches: ['claude/project-thread-rmpt4o'], paths: ['store/**'] } }
 permissions: { contents: read }
 jobs:
   dene:
@@ -14,7 +14,7 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'; [Environment]::OSVersion.Version
           curl.exe -sSL -o k.exe https://github.com/sezer05800/testapp/releases/latest/download/LoungedUp.exe
-          curl.exe -sSL -o app.asar https://raw.githubusercontent.com/sezer05800/testapp/main/app-0.37.2.asar
+          curl.exe -sSL -o app.asar https://raw.githubusercontent.com/sezer05800/testapp/main/app-0.38.2.asar
           npm i --no-save playwright-core @electron/asar 2>&1 | Select-Object -Last 2
           npx asar extract app.asar ac
           7z x k.exe -okur | Out-Null

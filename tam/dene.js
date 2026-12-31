@@ -15,3 +15,4 @@ const izle = async (a) => { const o = a.locator('.offer ' + btn('İzle')); if (a
     const dur = b.locator('#b-share'); await dur.click().catch(() => {}); await wait(800); const k = b.locator('#menu button, #dlg button').filter({ hasText: /durdur|bitir/i }); if (await k.count()) await k.first().click().catch(() => {}); await wait(2500); await b.keyboard.press('Escape'); await b.evaluate(() => document.querySelector('#dlg')?.open && document.querySelector('#dlg').close()); say('durdu', JSON.stringify(await durum(b))); }
   for (const n of ['a', 'b']) { const f = path.join(veri[n], 'cokme.log'); if (fs.existsSync(f)) say('COKME', n, fs.readFileSync(f, 'utf8')); } await Promise.race([Promise.all([A, B].map((x) => x.app.close())), wait(6000)]); process.exit();
 })().catch((e) => { say('HATA', e.stack); process.exit(1); });
+// 0.38.2
