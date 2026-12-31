@@ -1,0 +1,15 @@
+<!doctype html><body><video id="v" muted autoplay></video><script>
+let m, a, b;
+async function go(c) {
+  m = await navigator.mediaDevices.getDisplayMedia({ video: { width: { max: 2560 }, height: { max: 1440 }, frameRate: { ideal: 60, max: 60 } }, audio: c.audio ? { restrictOwnAudio: true, echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2 } : false });
+  const t = m.getVideoTracks()[0]; t.contentHint = 'motion'; const st = t.getSettings();
+  a = new RTCPeerConnection(); b = new RTCPeerConnection(); a.onicecandidate = (e) => b.addIceCandidate(e.candidate); b.onicecandidate = (e) => a.addIceCandidate(e.candidate); b.ontrack = (e) => { v.srcObject = e.streams[0] || new MediaStream([e.track]); };
+  a.addTransceiver(t, { direction: 'sendonly', streams: [m], sendEncodings: [{ rid: 'q', scaleResolutionDownBy: 4, maxFramerate: 60 }, { rid: 'h', scaleResolutionDownBy: 2 }, { rid: 'f' }] }); for (const x of m.getAudioTracks()) a.addTrack(x, m);
+  await a.setLocalDescription(); await b.setRemoteDescription(a.localDescription); await b.setLocalDescription(); await a.setRemoteDescription(b.localDescription);
+  await new Promise((r) => setTimeout(r, 1500));
+  const k = t.clone(), r = new MediaStreamTrackProcessor({ track: k, maxBufferSize: 1 }).readable.getReader(), f = (await Promise.race([r.read(), new Promise((_, n) => setTimeout(() => n(Error('no frame')), 1500))]).catch((e) => ({}))).value; let still = 'none'; if (f) { still = f.displayWidth + 'x' + f.displayHeight + ' ' + f.format; const o = new OffscreenCanvas(320, 180); o.getContext('2d').drawImage(f, 0, 0, 320, 180); f.close(); } k.stop();
+  await new Promise((r) => setTimeout(r, 2500)); const o = [...(await a.getStats()).values()].filter((x) => x.type === 'outbound-rtp' && x.kind === 'video').map((x) => x.rid + ':' + x.framesEncoded + ' ' + x.encoderImplementation);
+  return JSON.stringify({ w: st.width, h: st.height, still, o, audio: m.getAudioTracks().length });
+}
+function end() { m?.getTracks().forEach((t) => t.stop()); a?.close(); b?.close(); }
+</script>

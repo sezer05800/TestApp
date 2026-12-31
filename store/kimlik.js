@@ -1,0 +1,6 @@
+// Paketin içindeki programla, arayüz açılmadan: paket kimliği var mı, yerel dosyalar paketin klasöründen açılıyor mu?
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), out = {}; const dene = (k, f) => { try { out[k] = f(); } catch (e) { out[k] = 'HATA ' + String(e.message).slice(0, 200); } };
+const res = path.join(path.dirname(process.execPath), 'resources'), bin = path.join(res, 'bin', 'win'); out.windowsStore = !!process.windowsStore; out.res = res; out.resourcesPath = process.resourcesPath || null;
+dene('paketten kayit.exe', () => execFileSync(path.join(bin, 'kayit.exe'), ['pencereler'], { timeout: 10000 }).toString().slice(0, 200)); dene('paketten koffi', () => typeof require(path.join(bin, 'koffi.node')).load('user32.dll').func('int16_t __stdcall GetAsyncKeyState(int key)')(65));
+dene('disari yazilan kayit.exe', () => { const d = path.join(process.env.APPDATA, 'CouchedUp', 'araclar'); fs.mkdirSync(d, { recursive: true }); const f = path.join(d, 'deneme.exe'); fs.copyFileSync(path.join(bin, 'kayit.exe'), f); return execFileSync(f, ['pencereler'], { timeout: 10000 }).toString().slice(0, 200); });
+dene('pakete yazma', () => { fs.writeFileSync(path.join(bin, 'x.txt'), 'x'); return 'yazıldı'; }); fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 1));

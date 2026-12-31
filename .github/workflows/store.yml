@@ -1,0 +1,53 @@
+name: store paketi denemesi
+on: { push: { branches: ['claude/project-thread-g5y0iu'] } }
+permissions: { contents: read }
+jobs:
+  dene:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: { run: { shell: pwsh, working-directory: store } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Paketi kur
+        run: |
+          $ErrorActionPreference='Stop'; [Environment]::OSVersion.Version
+          curl.exe -sSL -o k.exe https://github.com/sezer05800/testapp/releases/latest/download/LoungedUp.exe
+          curl.exe -sSL -o app.asar https://raw.githubusercontent.com/sezer05800/testapp/main/app-0.37.2.asar
+          npm i --no-save playwright-core @electron/asar 2>&1 | Select-Object -Last 2
+          npx asar extract app.asar ac
+          7z x k.exe -okur | Out-Null
+          New-Item -ItemType Directory paket\app\resources\bin\win -Force | Out-Null
+          Get-ChildItem kur | Where-Object { $_.Name -notin '$PLUGINSDIR','Kaldir.exe','resources' } | Copy-Item -Recurse -Destination paket\app
+          Copy-Item app.asar paket\app\resources\app.asar; Copy-Item ac\app\kayit.exe,ac\app\koffi.node paket\app\resources\bin\win
+          Copy-Item -Recurse assets paket\assets; Copy-Item AppxManifest.xml paket\
+          $kit=(Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1).DirectoryName
+          & "$kit\makeappx.exe" pack /d paket /p d.msix /o | Select-Object -Last 3
+          $c=New-SelfSignedCertificate -Type Custom -Subject 'CN=00000000-0000-0000-0000-000000000000' -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3','2.5.29.19={text}')
+          Export-Certificate -Cert $c -FilePath c.cer | Out-Null; Import-Certificate -FilePath c.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          & "$kit\signtool.exe" sign /fd SHA256 /sha1 $c.Thumbprint d.msix | Select-Object -Last 2
+          Add-AppxPackage d.msix; Get-AppxPackage Deneme.LoungedUp | Format-List Name,Version,Status,PackageFamilyName,InstallLocation
+      - name: Paket kimligi ve yerel dosyalar
+        run: |
+          $g=Get-AppxPackage Deneme.LoungedUp; $e=Join-Path $g.InstallLocation 'app\LoungedUp.exe'; $env:ELECTRON_RUN_AS_NODE='1'
+          & $e "$pwd\kimlik.js" "$pwd\kimlik.json" | Out-Host; Start-Sleep 12
+          if(Test-Path kimlik.json){ Get-Content kimlik.json } else { 'yanit yok' }
+      - name: Arayuz
+        run: |
+          $g=Get-AppxPackage Deneme.LoungedUp; $e=Join-Path $g.InstallLocation 'app\LoungedUp.exe'
+          Start-Process notepad; Start-Process $e -ArgumentList '--remote-debugging-port=9333'; Start-Sleep 12
+          node arayuz.js
+          $d="$env:LOCALAPPDATA\Packages\$($g.PackageFamilyName)\LocalCache\Roaming\CouchedUp"
+          'Paket veri klasoru:'; Get-ChildItem $d -ErrorAction SilentlyContinue | ForEach-Object Name; Get-ChildItem "$d\araclar" -ErrorAction SilentlyContinue | ForEach-Object Name
+          if(Test-Path "$d\cokme.log"){ 'COKME:'; Get-Content "$d\cokme.log" }
+          Get-WinEvent -FilterHashtable @{LogName='Application';Level=2;StartTime=(Get-Date).AddMinutes(-5)} -ErrorAction SilentlyContinue | Select-Object -First 5 ProviderName,Message | Format-List
+          Get-Process LoungedUp -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Windows App Certification Kit
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          $a='C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'; Get-AppxPackage Deneme.LoungedUp | Remove-AppxPackage
+          & $a reset | Out-Null; & $a test -appxpackagepath "$pwd\d.msix" -reportoutputpath "$pwd\wack.xml" | Select-Object -Last 3
+          [xml]$x=Get-Content wack.xml; "GENEL: "+$x.REPORT.OVERALL_RESULT
+          $x.SelectNodes('//TEST') | Where-Object { $_.RESULT.InnerText -ne 'PASS' } | ForEach-Object { "$($_.RESULT.InnerText) | opt=$($_.OPTIONAL) | $($_.NAME)"; $_.MESSAGES.MESSAGE | Select-Object -First 6 | ForEach-Object { '   '+$_.TEXT } }

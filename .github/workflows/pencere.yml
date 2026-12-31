@@ -1,0 +1,17 @@
+name: pencere yakalama denemesi
+on: { push: { branches: ['claude/project-thread-g5y0iu'] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { flags: ['', 'WebRtcAllowWgcUsingTexture', 'WebRtcAllowWgcUsingTexture,ZeroCopyDesktopCapture'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save electron@45.8.2
+        working-directory: pencere
+      - run: npx electron . 2>&1 | Tee-Object out.txt; Get-Content out.txt | Select-Object -Last 80
+        working-directory: pencere
+        env: { FLAGS: '${{ matrix.flags }}' }
