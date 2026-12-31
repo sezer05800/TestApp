@@ -1,0 +1,51 @@
+name: store paket denemesi
+on: push
+permissions: { contents: read }
+jobs:
+  dene:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketi kur
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'; [Environment]::OSVersion.Version
+          curl.exe -sSL -o k.exe https://github.com/sezer05800/testapp/releases/latest/download/LoungedUp.exe
+          curl.exe -sSL -o app.asar https://raw.githubusercontent.com/sezer05800/testapp/main/app-0.37.2.asar
+          7z x k.exe -okur | Out-Null
+          New-Item -ItemType Directory paket\app | Out-Null
+          Get-ChildItem kur | Where-Object { $_.Name -notin '$PLUGINSDIR','Kaldir.exe','resources' } | Copy-Item -Recurse -Destination paket\app
+          New-Item -ItemType Directory paket\app\resources | Out-Null; Copy-Item app.asar paket\app\resources\app.asar
+          Copy-Item -Recurse assets paket\assets; Copy-Item AppxManifest.xml paket\
+          $kit=(Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1).DirectoryName
+          & "$kit\makeappx.exe" pack /d paket /p d.msix /o | Select-Object -Last 3
+          $c=New-SelfSignedCertificate -Type Custom -Subject 'CN=00000000-0000-0000-0000-000000000000' -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3','2.5.29.19={text}')
+          Export-Certificate -Cert $c -FilePath c.cer | Out-Null; Import-Certificate -FilePath c.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          & "$kit\signtool.exe" sign /fd SHA256 /sha1 $c.Thumbprint d.msix | Select-Object -Last 2
+          Add-AppxPackage d.msix; Get-AppxPackage Deneme.LoungedUp | Format-List Name,Version,Status,PackageFamilyName
+      - name: Ac ve bak
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force cikti | Out-Null
+          $f=(Get-AppxPackage Deneme.LoungedUp).PackageFamilyName
+          Start-Process "shell:AppsFolder\$f!App"; Start-Sleep 25
+          Get-Process LoungedUp -ErrorAction SilentlyContinue | Format-Table Id,MainWindowTitle,Path -AutoSize | Out-String -Width 250
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; ([Drawing.Graphics]::FromImage($i)).CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size); $i.Save("$pwd\cikti\ekran.png")
+          "Paket icindeki veri:"; Get-ChildItem "$env:LOCALAPPDATA\Packages\$f\LocalCache\Roaming\CouchedUp" -ErrorAction SilentlyContinue | Select-Object -First 30 Name | Format-Table -HideTableHeaders
+          Get-WinEvent -FilterHashtable @{LogName='Application';Level=2;StartTime=(Get-Date).AddMinutes(-5)} -ErrorAction SilentlyContinue | Select-Object -First 5 ProviderName,Message | Format-List
+          Get-Process LoungedUp -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Windows App Certification Kit
+        shell: pwsh
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          $a='C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'; if(!(Test-Path $a)){ 'appcert yok'; exit 0 }
+          Get-AppxPackage Deneme.LoungedUp | Remove-AppxPackage
+          & $a reset; & $a test -appxpackagepath "$pwd\d.msix" -reportoutputpath "$pwd\cikti\wack.xml" | Select-Object -Last 5
+          [xml]$x=Get-Content cikti\wack.xml; "GENEL: "+$x.REPORT.OVERALL_RESULT
+          $x.SelectNodes('//TEST') | ForEach-Object { "$($_.RESULT.InnerText) | opt=$($_.OPTIONAL) | $($_.NAME)"; if($_.RESULT.InnerText -ne 'PASS'){ $_.MESSAGES.MESSAGE | Select-Object -First 6 | ForEach-Object { '   '+$_.TEXT } } }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cikti, path: cikti, retention-days: 3 }
