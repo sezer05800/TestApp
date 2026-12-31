@@ -1,0 +1,21 @@
+name: ekran yakalama denemesi
+on: { push: { branches: ['claude/project-thread-g5y0iu'], paths: ['ekran/**', '.github/workflows/ekran.yml'] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-2022]
+        flags: ['', 'WebRtcAllowWgcUsingTexture', 'ZeroCopyDesktopCapture', 'WebRtcAllowWgcUsingTexture,ZeroCopyDesktopCapture']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save electron@45.8.2
+        working-directory: ekran
+      - run: npx electron . --enable-logging=stderr 2>&1 | Tee-Object out.txt; Get-Content out.txt | Select-Object -Last 120
+        working-directory: ekran
+        env: { FLAGS: '${{ matrix.flags }}' }

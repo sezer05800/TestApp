@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body><video id="v" muted autoplay></video><script>
+async function go() {
+  const m = await navigator.mediaDevices.getDisplayMedia({ video: { width: { max: 2560 }, height: { max: 1440 }, frameRate: { ideal: 60, max: 60 } } }), t = m.getVideoTracks()[0], t0 = performance.now(), o = { sustu: [], kapandi: null, kare: 0 }; t.onended = () => { o.kapandi = Math.round(performance.now() - t0); }; t.onmute = () => o.sustu.push('sus ' + Math.round(performance.now() - t0)); t.onunmute = () => o.sustu.push('ac ' + Math.round(performance.now() - t0)); v.srcObject = m;
+  const r = new MediaStreamTrackProcessor({ track: t.clone(), maxBufferSize: 2 }).readable.getReader(); let dur = false; (async () => { while (!dur) { const x = await r.read(); if (x.done) break; o.kare++; o.boy = x.value.displayWidth + 'x' + x.value.displayHeight + ' ' + x.value.format; x.value.close(); } })();
+  await new Promise((k) => setTimeout(k, 6000)); dur = true; o.hal = t.readyState; o.ayar = t.getSettings().width + 'x' + t.getSettings().height; t.stop(); r.cancel().catch(() => {}); return o;
+}
+</script>

@@ -1,5 +1,5 @@
 name: store paketi denemesi
-on: { push: { branches: ['claude/project-thread-g5y0iu'] } }
+on: { push: { branches: ['claude/project-thread-g5y0iu'], paths: ['store/**'] } }
 permissions: { contents: read }
 jobs:
   dene:
