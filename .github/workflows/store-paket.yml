@@ -12,7 +12,6 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'; [Environment]::OSVersion.Version
           $kit=(Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1).DirectoryName
-          Get-ChildItem dene\*.xml | ForEach-Object { $q="t_$($_.BaseName)"; New-Item -ItemType Directory -Force "$q\app" | Out-Null; Copy-Item C:\Windows\notepad.exe "$q\app\LoungedUp.exe"; Copy-Item -Recurse resim "$q\assets"; Copy-Item $_ "$q\AppxManifest.xml"; "== $($_.BaseName)"; & "$kit\makeappx.exe" pack /v /d $q /p "$q.msix" /o 2>&1 | Select-String 'error|succeeded|warning' }
           "KUCUK PAKET (bizim paketleyici):"; & "$kit\makeappx.exe" unpack /p kucuk.msix /d paket /o | Select-Object -Last 2; if($LASTEXITCODE){ throw 'kucuk.msix acilmadi' }
           curl.exe -sSL -o e.zip https://github.com/electron/electron/releases/download/v45.8.3/electron-v45.8.3-win32-x64.zip
           if((Get-FileHash e.zip).Hash -ne 'ecd177071a451c969516cc945187ea1c9dcd5c95804c852081e8d36a994c7600'.ToUpper()){ throw 'electron ozeti' }
