@@ -1,0 +1,4 @@
+Contact: mailto:destek@loungedup.com
+Expires: 2028-01-02T09:10:26Z
+Preferred-Languages: tr, en
+Canonical: https://loungedup.com/.well-known/security.txt
